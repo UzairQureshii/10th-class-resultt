@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jammu & Kashmir Board of School Education - Result</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      padding: 16px;
+    }
+
+    /* ================= PAGE 1: LOGIN / SEARCH PORTAL ================= */
+    .portal-container {
+      max-width: 680px;
+      margin: 30px auto;
+      background: #ffffff;
+      border: 1px solid #d4d9df;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 24px 20px 32px;
+    }
+
+    .portal-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .board-logo-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .portal-title-group .sub-org {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      color: #2c3e50;
+      margin-bottom: 2px;
+    }
+
+    .portal-title-group .main-org {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: bold;
+      color: #111;
+      line-height: 1.2;
+    }
+
+    .pink-banner {
+      background-color: #f6ced8;
+      color: #1a1a1a;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 8px 12px;
+      margin: 12px 0 22px;
+      border-radius: 2px;
+    }
+
+    .form-table {
+      width: 100%;
+      border-top: 1px solid #dcdcdc;
+      border-bottom: 1px solid #dcdcdc;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-label {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2c3e50;
+      min-width: 150px;
+    }
+
+    .form-input {
+      flex: 1;
+      min-width: 220px;
+      height: 40px;
+      padding: 6px 12px;
+      font-size: 16px;
+      border: 1px solid #b5bcc4;
+      background-color: #fbfcfd;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: #3b6998;
+      background-color: #fff;
+    }
+
+    .btn-wrap {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    .submit-btn {
+      background-color: #2b547e;
+      color: #ffffff;
+      border: none;
+      padding: 10px 32px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 3px;
+      letter-spacing: 0.4px;
+    }
+
+    .submit-btn:hover {
+      background-color: #1f3f60;
+    }
+
+    .error-msg {
+      color: #c0392b;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* ================= PAGE 2: PRANK MARKS CARD ================= */
+    .marksheet-wrapper {
+      display: none;
+      max-width: 780px;
+      margin: 10px auto 30px;
+      background: #ffffff;
+      border: 2px solid #222;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      border-bottom: 1.5px solid #222;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .sheet-logo-img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .sheet-header-text h2 {
+      font-size: 17px;
+      font-weight: bold;
+      color: #111;
+    }
+
+    .sheet-header-text h3 {
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 3px;
+      color: #222;
+    }
+
+    .sheet-header-text p {
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 2px;
+      color: #444;
+    }
+
+    .student-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      padding: 4px 2px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .info-label {
+      font-weight: bold;
+      color: #222;
+      width: 44%;
+    }
+
+    .info-val {
+      width: 56%;
+      color: #111;
+      text-transform: uppercase;
+    }
+
+    table.marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-bottom: 10px;
+    }
+
+    table.marks-table th,
+    table.marks-table td {
+      border: 1px solid #222;
+      padding: 5px 6px;
+      text-align: center;
+    }
+
+    table.marks-table th {
+      background-color: #f0f2f5;
+      font-weight: bold;
+    }
+
+    table.marks-table td.left-align {
+      text-align: left;
+      font-weight: bold;
+    }
+
+    .fail-highlight {
+      color: #c0392b;
+      font-weight: bold;
+    }
+
+    .pass-highlight {
+      color: #1e6b38;
+      font-weight: bold;
+    }
+
+    .codes-box {
+      border: 1px solid #222;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .grading-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 11.5px;
+      padding: 4px;
+      border: 1px solid #222;
+      border-bottom: none;
+      background-color: #f8f9fa;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      border: 1px solid #222;
+      font-size: 10.5px;
+    }
+
+    .footer-left {
+      padding: 8px;
+      border-right: 1px solid #222;
+      line-height: 1.45;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .footer-right-top {
+      padding: 8px;
+      border-bottom: 1px solid #222;
+    }
+
+    .footer-right-bottom {
+      padding: 8px;
+    }
+
+    .disclaimer-text {
+      border: 1px solid #222;
+      border-top: none;
+      padding: 6px 8px;
+      font-size: 10px;
+      line-height: 1.35;
+    }
+
+    .red-note {
+      color: #c0392b;
+      font-weight: bold;
+      margin-top: 3px;
+    }
+
+    .prank-reveal {
+      margin-top: 16px;
+      background: #fff3cd;
+      border: 1px dashed #d39e00;
+      padding: 12px;
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .prank-reveal p {
+      font-size: 14px;
+      font-weight: bold;
+      color: #856404;
+      margin-bottom: 8px;
+    }
+
+    .reset-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    /* ================= FULLSCREEN JUMP SCARE OVERLAY ================= */
+    #jumpscareOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+      animation: strobeBg 0.08s infinite;
+    }
+
+    #scareSvg {
+      width: 92vw;
+      max-width: 520px;
+      height: auto;
+      animation: violentShake 0.06s infinite;
+    }
+
+    .scare-caption {
+      color: #ff1a1a;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 32px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 10px;
+      text-shadow: 0 0 12px #ff0000;
+      animation: violentShake 0.05s infinite;
+    }
+
+    /* ================= KAMILA SPECIAL FUNNY PHOTO POPUP ================= */
+    #kamilaPopupOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 99998;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .kamila-modal {
+      background: #ffffff;
+      border: 3px solid #2b547e;
+      border-radius: 10px;
+      max-width: 400px;
+      width: 100%;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      animation: popZoom 0.35s ease-out;
+    }
+
+    .kamila-modal h3 {
+      font-size: 19px;
+      color: #c0392b;
+      margin-bottom: 10px;
+    }
+
+    .kamila-modal img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #222;
+      margin-bottom: 12px;
+    }
+
+    .kamila-modal p {
+      font-size: 14px;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 14px;
+    }
+
+    .close-popup-btn {
+      background: #2b547e;
+      color: #fff;
+      border: none;
+      padding: 9px 22px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    @keyframes popZoom {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes violentShake {
+      0% { transform: translate(0, 0) scale(1.05) rotate(0deg); }
+      25% { transform: translate(-14px, 10px) scale(1.18) rotate(-3deg); }
+      50% { transform: translate(14px, -12px) scale(1.12) rotate(3deg); }
+      75% { transform: translate(-10px, -8px) scale(1.22) rotate(-2deg); }
+      100% { transform: translate(12px, 12px) scale(1.08) rotate(2deg); }
+    }
+
+    @keyframes strobeBg {
+      0%, 49% { background-color: #000000; }
+      50%, 100% { background-color: #2b0000; }
+    }
+
+    @media (max-width: 600px) {
+      .student-info {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-left {
+        border-right: none;
+        border-bottom: 1px solid #222;
+      }
+      .portal-header {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= FULLSCREEN JUMP SCARE ================= -->
+  <div id="jumpscareOverlay">
+    <svg id="scareSvg" viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
+      <path d="M55,110 C45,40 105,15 150,15 C195,15 255,40 245,110 C240,155 225,180 215,210 L195,285 L105,285 L85,210 C75,180 60,155 55,110 Z" fill="#dcdcdc" stroke="#ff0000" stroke-width="4"/>
+      <ellipse cx="105" cy="115" rx="32" ry="26" fill="#000000"/>
+      <ellipse cx="195" cy="115" rx="32" ry="26" fill="#000000"/>
+      <circle cx="105" cy="115" r="7" fill="#ff0000"/>
+      <circle cx="195" cy="115" r="7" fill="#ff0000"/>
+      <circle cx="105" cy="115" r="2.5" fill="#ffffff"/>
+      <circle cx="195" cy="115" r="2.5" fill="#ffffff"/>
+      <polygon points="150,140 135,175 147,172 150,162 153,172 165,175" fill="#000000"/>
+      <path d="M98,195 Q150,180 202,195 L192,275 Q150,295 108,275 Z" fill="#000000"/>
+      <polygon points="108,195 116,215 124,195 132,218 140,194 150,220 160,194 168,218 176,195 184,215 192,195" fill="#f5f5f5"/>
+      <polygon points="114,275 122,255 130,277 140,253 150,278 160,253 170,277 178,255 186,275" fill="#f5f5f5"/>
+    </svg>
+    <div class="scare-caption" id="scareCaption">BOO!!</div>
+  </div>
+
+  <!-- ================= KAMILA ONLY FUNNY IMAGE POPUP ================= -->
+  <div id="kamilaPopupOverlay">
+    <div class="kamila-modal">
+      <h3>EXCLUSIVE TOPPER PHOTO 😂</h3>
+      <img src="kamila.png" alt="Kamila Funny Photo" />
+      <p>Live reaction of Kamila Qureshi after seeing 360/500</p>
+      <button class="close-popup-btn" onclick="closeKamilaPopup()">Okay Okay I Got Pranked 😭</button>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 1: SEARCH PORTAL ================= -->
+  <div class="portal-container" id="portalPage">
+    <div class="portal-header">
+      <img src="logo.png" alt="JKBOSE Emblem" class="board-logo-img" />
+      <div class="portal-title-group">
+        <div class="sub-org">Jammu &amp; Kashmir</div>
+        <div class="main-org">Board of School Education</div>
+      </div>
+    </div>
+
+    <div class="pink-banner">
+      Result Of Secondary School Examination (Class 10th)
+    </div>
+
+    <form id="resultForm">
+      <div class="form-table">
+        <div class="form-row">
+          <label class="form-label" for="studentName">Enter Your Name</label>
+          <input
+            type="text"
+            id="studentName"
+            class="form-input"
+            placeholder="Type full name here..."
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg">Please enter a name first!</div>
+
+      <div class="btn-wrap">
+        <button type="submit" class="submit-btn">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= PAGE 2: PRANK MARKS CARD ================= -->
+  <div class="marksheet-wrapper" id="marksheetPage">
+    <div class="sheet-header">
+      <img src="./jkbose.png" alt="JKBOSE Emblem" class="sheet-logo-img" />
+      <div class="sheet-header-text">
+        <h2>The Jammu and Kashmir Board of School Education</h2>
+        <h3>Secondary School Examination (Class 10th)</h3>
+        <p>Session Annual Regular 2026</p>
+      </div>
+    </div>
+
+    <div class="student-info">
+      <div class="info-row">
+        <span class="info-label">Name</span>
+        <span class="info-val" id="displayName">STUDENT NAME</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Roll No.</span>
+        <span class="info-val" id="displayRoll">173014004</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Mother's Name</span>
+        <span class="info-val" id="displayMother">WIFI ROUTER</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Regn No.</span>
+        <span class="info-val">2173000000050420</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Father's Name</span>
+        <span class="info-val" id="displayFather">MOBILE CHARGER</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">D.O.B</span>
+        <span class="info-val">06-05-09</span>
+      </div>
+    </div>
+
+    <table class="marks-table">
+      <thead>
+        <tr>
+          <th style="text-align:left;">SUBJECT</th>
+          <th>THEORY</th>
+          <th>PRACTICAL</th>
+          <th>GRADE</th>
+          <th>GRADE POINTS (GP)</th>
+          <th>STATUS (IF ANY)</th>
+        </tr>
+      </thead>
+      <tbody id="marksTableBody">
+        <!-- Populated dynamically via JS based on whether user is Kamila Qureshi or another friend -->
+      </tbody>
+    </table>
+
+    <div class="codes-box">
+      <strong>Result Codes Description :</strong><br />
+      NQ - Not qualified | QL or Q - Qualified | Qi - Qualified But To Improve | D.E - Disputed Eligibility | R.L.O - Result Later On | U.F.M - Unfairmeans<br />
+      <strong>Note:</strong> This Certificate has been prepared on a Ten (10) Point Scale
+    </div>
+
+    <div class="grading-title">GRADING TABLE</div>
+    <table class="marks-table" style="margin-bottom:8px;">
+      <thead>
+        <tr>
+          <th>Marks Range</th>
+          <th>Grade</th>
+          <th>Grade Point</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>90-100</td><td>A1</td><td>10.0</td></tr>
+        <tr><td>80-89</td><td>A2</td><td>9.0</td></tr>
+        <tr><td>70-79</td><td>B1</td><td>8.0</td></tr>
+        <tr><td>60-69</td><td>B2</td><td>7.0</td></tr>
+        <tr><td>50-59</td><td>C1</td><td>6.0</td></tr>
+        <tr><td>40-49</td><td>C2</td><td>5.0</td></tr>
+        <tr><td>33-39</td><td>D</td><td>4.0</td></tr>
+        <tr><td>21-32</td><td>E1</td><td>-</td></tr>
+        <tr><td>20 and below</td><td>E2</td><td>-</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer-grid">
+      <div class="footer-left">
+        <strong>Mandatory:</strong><br />
+        1. A candidate has to pass both theory as well as practical in Science Subject Separately<br />
+        2. ERRORS AND OMISSIONS EXCEPTED<br />
+        ANY QUERY OR CLARIFICATION MAY BE SOUGHT FROM JKBOSE WITHIN SIX MONTHS ONLY AFTER THE DATE OF DECLARATION OF THIS RESULT.
+      </div>
+      <div class="footer-right">
+        <div class="footer-right-top">
+          <strong>Date of Result</strong><br />
+          30 Apr 2026
+        </div>
+        <div class="footer-right-bottom">
+          This certificate has been generated from<br />
+          <strong>www.jkbose.nic.in</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer-text">
+      Disclaimer:- J&amp;K Board/NIC is not responsible for any inadvertent error that may have crept in the result that is being published on this website. This is for information only.
+      <div class="red-note">
+        This is a prank generated marks sheet and shall not be used for admission purpose 😂
+      </div>
+    </div>
+
+    <div class="prank-reveal">
+      <p>😂 GOTCHA! Relax, this is a fake prank marks card!</p>
+      <button class="reset-btn" onclick="resetPrank()">Prank Another Friend</button>
+    </div>
+  </div>
+
+  <script>
+    const resultForm = document.getElementById("resultForm");
+    const studentNameInput = document.getElementById("studentName");
+    const errorMsg = document.getElementById("errorMsg");
+    const portalPage = document.getElementById("portalPage");
+    const marksheetPage = document.getElementById("marksheetPage");
+    const displayName = document.getElementById("displayName");
+    const displayRoll = document.getElementById("displayRoll");
+    const displayMother = document.getElementById("displayMother");
+    const displayFather = document.getElementById("displayFather");
+    const marksTableBody = document.getElementById("marksTableBody");
+    const jumpscareOverlay = document.getElementById("jumpscareOverlay");
+    const scareCaption = document.getElementById("scareCaption");
+    const kamilaPopupOverlay = document.getElementById("kamilaPopupOverlay");
+
+    // Pool of funny mother & father name pairs assigned randomly per friend
+    const funnyParentPairs = [
+      { mother: "WIFI ROUTER", father: "MOBILE CHARGER" },
+      { mother: "INSTAGRAM REELS", father: "YOUTUBE SHORTS" },
+      { mother: "CHAI PATTI", father: "NOON CHAI" },
+      { mother: "SIR DARD", father: "TENSION SINGH" },
+      { mother: "CHUTTI DEVI", father: "SUNDAY KUMAR" },
+      { mother: "MAGGI MASALA", father: "KURKURE SINGH" },
+      { mother: "GOOGLE CHROME", father: "CHATGPT KHAN" },
+      { mother: "ALARM CLOCK", father: "SNOOZE BUTTON" },
+      { mother: "BATTERY LOW", father: "POWER BANK" },
+      { mother: "BACKBENCHER BEGUM", father: "LAST MINUTE SHAH" },
+      { mother: "MEME QUEEN", father: "COMEDY KING" },
+      { mother: "PIZZA SLICE", father: "MOMOS WALA" }
+    ];
+
+    // Special 360/500 grades table strictly for Kamila Qureshi (72% -> B1/B2 grades)
+    const kamilaGradesHTML = `
+      <tr>
+        <td class="left-align">EN</td>
+        <td>B1</td>
+        <td>A2</td>
+        <td>B1</td>
+        <td>08</td>
+        <td>B1</td>
+      </tr>
+      <tr>
+        <td class="left-align">MA</td>
+        <td>B2</td>
+        <td>B1</td>
+        <td>B2</td>
+        <td>07</td>
+        <td>B2</td>
+      </tr>
+      <tr>
+        <td class="left-align">UR</td>
+        <td>B1</td>
+        <td>A2</td>
+        <td>B1</td>
+        <td>08</td>
+        <td>B1</td>
+      </tr>
+      <tr>
+        <td class="left-align">SC</td>
+        <td>B2</td>
+        <td>B1</td>
+        <td>B2</td>
+        <td>07</td>
+        <td>B2</td>
+      </tr>
+      <tr>
+        <td class="left-align">SS</td>
+        <td>B1</td>
+        <td>B1</td>
+        <td>B1</td>
+        <td>08</td>
+        <td>B1</td>
+      </tr>
+      <tr>
+        <td colspan="3" style="font-weight:bold;">CUMULATIVE AVERAGE GRADE POINT</td>
+        <td class="pass-highlight">B1</td>
+        <td class="pass-highlight">7.6</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="left-align">Additional:</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+      </tr>
+      <tr>
+        <td class="left-align">Vocational: IT</td>
+        <td>B1</td>
+        <td>A1</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+      </tr>
+      <tr>
+        <td colspan="4" style="font-weight:bold; font-size:12.5px;" class="pass-highlight">
+          RESULT : QL
+        </td>
+        <td colspan="2" style="font-weight:bold; font-size:12.5px;" class="pass-highlight">
+          360 / 500
+        </td>
+      </tr>
+    `;
+
+    // Default failing grades table for all other friends
+    const otherFriendsGradesHTML = `
+      <tr>
+        <td class="left-align">EN</td>
+        <td class="fail-highlight">E2</td>
+        <td>D</td>
+        <td class="fail-highlight">E2</td>
+        <td>02</td>
+        <td class="fail-highlight">E2</td>
+      </tr>
+      <tr>
+        <td class="left-align">MA</td>
+        <td class="fail-highlight">E2</td>
+        <td>E1</td>
+        <td class="fail-highlight">E2</td>
+        <td>01</td>
+        <td class="fail-highlight">E2</td>
+      </tr>
+      <tr>
+        <td class="left-align">UR</td>
+        <td>D</td>
+        <td>C2</td>
+        <td>D</td>
+        <td>04</td>
+        <td>D</td>
+      </tr>
+      <tr>
+        <td class="left-align">SC</td>
+        <td class="fail-highlight">E1</td>
+        <td>D</td>
+        <td class="fail-highlight">E2</td>
+        <td>02</td>
+        <td class="fail-highlight">E2</td>
+      </tr>
+      <tr>
+        <td class="left-align">SS</td>
+        <td>C2</td>
+        <td>C1</td>
+        <td>C2</td>
+        <td>05</td>
+        <td>C2</td>
+      </tr>
+      <tr>
+        <td colspan="3" style="font-weight:bold;">CUMULATIVE AVERAGE GRADE POINT</td>
+        <td class="fail-highlight">E2</td>
+        <td class="fail-highlight">2.8</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="left-align">Additional:</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+      </tr>
+      <tr>
+        <td class="left-align">Vocational: IT</td>
+        <td>AB</td>
+        <td>C1</td>
+        <td>--</td>
+        <td>--</td>
+        <td>--</td>
+      </tr>
+      <tr>
+        <td colspan="4" style="font-weight:bold; font-size:12.5px;" class="fail-highlight">
+          RESULT : NQ
+        </td>
+        <td colspan="2" style="font-weight:bold; font-size:12.5px;" class="fail-highlight">
+          138 / 500
+        </td>
+      </tr>
+    `;
+
+    let audioCtx = null;
+    let scareTimer = null;
+    let currentEnteredName = "";
+
+    function playHorrorScreech() {
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      const now = audioCtx.currentTime;
+      const duration = 1.8;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      osc1.type = "sawtooth";
+      osc2.type = "square";
+
+      osc1.frequency.setValueAtTime(950, now);
+      osc1.frequency.exponentialRampToValueAtTime(2400, now + 0.15);
+      osc1.frequency.exponentialRampToValueAtTime(620, now + duration);
+
+      osc2.frequency.setValueAtTime(985, now);
+      osc2.frequency.exponentialRampToValueAtTime(2520, now + 0.15);
+      osc2.frequency.exponentialRampToValueAtTime(590, now + duration);
+
+      gainNode.gain.setValueAtTime(0.01, now);
+      gainNode.gain.linearRampToValueAtTime(0.95, now + 0.03);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+      osc1.connect(gainNode);
+      osc2.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration);
+      osc2.stop(now + duration);
+    }
+
+    function isKamilaQureshi(name) {
+      const cleaned = name.toLowerCase().replace(/\s+/g, " ").trim();
+      return cleaned === "kamila qureshi" || cleaned === "kamila";
+    }
+
+    function getRandomParents() {
+      const randomIndex = Math.floor(Math.random() * funnyParentPairs.length);
+      return funnyParentPairs[randomIndex];
+    }
+
+    function triggerJumpScare() {
+      if (navigator.vibrate) {
+        navigator.vibrate([300, 100, 400, 100, 500]);
+      }
+
+      scareCaption.textContent = isKamilaQureshi(currentEnteredName) ? "GOTCHA KAMILA!!" : "YOU FAILED!!";
+      jumpscareOverlay.style.display = "flex";
+      playHorrorScreech();
+
+      setTimeout(() => {
+        jumpscareOverlay.style.display = "none";
+
+        if (isKamilaQureshi(currentEnteredName)) {
+          kamilaPopupOverlay.style.display = "flex";
+        }
+      }, 2000);
+    }
+
+    function closeKamilaPopup() {
+      kamilaPopupOverlay.style.display = "none";
+    }
+
+    resultForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const rawName = studentNameInput.value.trim();
+
+      if (!rawName) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      currentEnteredName = rawName;
+
+      // Unlock Web Audio on Submit tap
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx && AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+
+      // Set student name & random roll number
+      displayName.textContent = rawName.toUpperCase();
+      displayRoll.textContent = Math.floor(100000000 + Math.random() * 900000000);
+
+      // Assign a random funny Mother & Father name pair every time
+      const randomParents = getRandomParents();
+      displayMother.textContent = randomParents.mother;
+      displayFather.textContent = randomParents.father;
+
+      // Switch marks card between Kamila Qureshi (360/500 QL) and other friends (138/500 NQ)
+      if (isKamilaQureshi(rawName)) {
+        marksTableBody.innerHTML = kamilaGradesHTML;
+      } else {
+        marksTableBody.innerHTML = otherFriendsGradesHTML;
+      }
+
+      portalPage.style.display = "none";
+      marksheetPage.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      clearTimeout(scareTimer);
+      scareTimer = setTimeout(triggerJumpScare, 6000);
+    });
+
+    function resetPrank() {
+      clearTimeout(scareTimer);
+      jumpscareOverlay.style.display = "none";
+      kamilaPopupOverlay.style.display = "none";
+      studentNameInput.value = "";
+      currentEnteredName = "";
+      marksheetPage.style.display = "none";
+      portalPage.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
